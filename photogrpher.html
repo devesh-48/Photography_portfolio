@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lightframe — Photography Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#ffffff; --accent:#111827; --muted:#6b7280;
+    --glass: rgba(255,255,255,0.6);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Poppins',system-ui,-apple-system;background:var(--bg);color:var(--accent);-webkit-font-smoothing:antialiased}
+  header{display:flex;gap:16px;align-items:center;padding:20px 24px;background:linear-gradient(90deg,#fff,#fbfdff);box-shadow:0 3px 12px rgba(17,24,39,0.06)}
+  .logo{width:56px;height:56px;border-radius:50%;overflow:hidden;border:3px solid #111}
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand h1{margin:0;font-size:20px}
+  .brand p{margin:0;color:var(--muted);font-size:13px}
+  .wrap{max-width:1040px;margin:26px auto;padding:0 16px}
+  .hero{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .hero .intro{max-width:640px}
+  .hero h2{margin:0;font-size:28px}
+  .hero p{margin:8px 0;color:var(--muted)}
+  .actions a{display:inline-block;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600;margin-left:8px}
+  .btn-primary{background:#111827;color:white}
+  .btn-ghost{background:transparent;border:1px solid rgba(17,24,39,0.08);color:var(--accent)}
+  /* tabs (categories) */
+  .tabs{display:flex;gap:8px;margin:22px 0;flex-wrap:wrap}
+  .tabs input{display:none}
+  .tabs label{padding:8px 12px;background:var(--card);border-radius:999px;cursor:pointer;font-weight:500;border:1px solid rgba(17,24,39,0.04)}
+  .tabs input:checked + label{background:var(--accent);color:white}
+  /* gallery grid */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .photo{background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 8px 20px rgba(17,24,39,0.06)}
+  .photo img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .35s}
+  .photo:hover img{transform:scale(1.04)}
+  .meta{padding:10px 12px;border-top:1px solid #f3f4f6;font-size:14px;color:var(--muted)}
+  /* CSS-only filtering by category using checked radios */
+  /* show all when #all checked (default) */
+  #all:checked ~ .gallery .photo{display:block}
+  /* hide all then show matching */
+  .gallery .photo{display:none}
+  #all:checked ~ .gallery .photo{display:block}
+  #weddings:checked ~ .gallery .wedding{display:block}
+  #portraits:checked ~ .gallery .portrait{display:block}
+  #landscape:checked ~ .gallery .landscape{display:block}
+  #events:checked ~ .gallery .event{display:block}
+  /* booking card */
+  .side {margin-top:18px;padding:14px;background:var(--card);border-radius:10px;box-shadow:0 8px 20px rgba(17,24,39,0.06)}
+  .grid-two{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+  form input, form textarea, form select{width:100%;padding:10px;border-radius:8px;border:1px solid #eef2f7;margin-top:8px;font-size:14px}
+  form button{margin-top:10px;padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:600}
+  footer{text-align:center;color:var(--muted);padding:26px 8px;margin-top:28px;font-size:14px}
+  /* responsive */
+  @media(max-width:980px){.gallery{grid-template-columns:repeat(2,1fr)}.grid-two{grid-template-columns:1fr}}
+  @media(max-width:560px){.gallery{grid-template-columns:1fr}.hero{flex-direction:column;align-items:flex-start}.actions a{margin-left:0;margin-top:8px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" aria-hidden><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=400&auto=format&fit=crop" alt="logo"></div>
+  <div class="brand">
+    <h1>Lightframe Studio</h1>
+    <p>Fine art & commercial photography</p>
+  </div>
+  <div style="margin-left:auto" class="actions">
+    <a class="btn-ghost" href="#portfolio">Portfolio</a>
+    <a class="btn-primary" href="#book">Book a Session</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="portfolio">
+    <div class="intro">
+      <h2>Hi — I'm Naman, a photographer specializing in weddings, portraits & landscapes.</h2>
+      <p>I craft timeless images with a natural style. Below are curated galleries — pick a category or book a session.</p>
+    </div>
+    <div style="min-width:260px" class="side">
+      <strong>Available: </strong><br><small style="color:var(--muted)">Weekdays & select weekends</small>
+      <div style="margin-top:12px;font-size:13px;color:var(--muted)">Contact</div>
+      <div style="margin-top:6px">naman@lightframe.example<br>+91 98765 43210</div>
+    </div>
+  </section>
+
+  <!-- category tabs (radios) -->
+  <div style="margin-top:8px" class="tabs" aria-hidden>
+    <input type="radio" id="all" name="cat" checked><label for="all">All</label>
+    <input type="radio" id="weddings" name="cat"><label for="weddings">Weddings</label>
+    <input type="radio" id="portraits" name="cat"><label for="portraits">Portraits</label>
+    <input type="radio" id="landscape" name="cat"><label for="landscape">Landscape</label>
+    <input type="radio" id="events" name="cat"><label for="events">Events</label>
+  </div>
+
+  <!-- grid with booking panel -->
+  <div class="grid-two">
+    <div>
+      <div class="gallery" aria-live="polite">
+        <!-- wedding -->
+        <figure class="photo wedding">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1200&auto=format&fit=crop" alt="wedding couple">
+          <figcaption class="meta">Luxury Wedding — soft documentary style</figcaption>
+        </figure>
+
+        <figure class="photo wedding">
+          <img src="https://images.unsplash.com/photo-1544185317-8b0d4a0a0bc4?q=80&w=1200&auto=format&fit=crop" alt="wedding detail">
+          <figcaption class="meta">Wedding Details & Styling</figcaption>
+        </figure>
+
+        <!-- portraits -->
+        <figure class="photo portrait">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop" alt="portrait">
+          <figcaption class="meta">Studio Portrait — natural light</figcaption>
+        </figure>
+
+        <figure class="photo portrait">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200&auto=format&fit=crop" alt="creative portrait">
+          <figcaption class="meta">Editorial Portrait</figcaption>
+        </figure>
+
+        <!-- landscape -->
+        <figure class="photo landscape">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop" alt="mountain landscape">
+          <figcaption class="meta">Mountain Landscape — dusk</figcaption>
+        </figure>
+
+        <figure class="photo landscape">
+          <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=1200&auto=format&fit=crop&sat=0.1" alt="coastline">
+          <figcaption class="meta">Coastline & Golden Hour</figcaption>
+        </figure>
+
+        <!-- events -->
+        <figure class="photo event">
+          <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=1200&auto=format&fit=crop" alt="concert event">
+          <figcaption class="meta">Live Event Coverage</figcaption>
+        </figure>
+
+        <figure class="photo event">
+          <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop&sat=0.1" alt="corporate event">
+          <figcaption class="meta">Corporate & Social Events</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- booking panel -->
+    <aside class="side" id="book" aria-labelledby="bookTitle">
+      <h3 id="bookTitle">Book a Session</h3>
+      <p style="color:var(--muted);font-size:14px;margin:6px 0 12px">Choose a package and request availability — I'll reply within 48 hours.</p>
+      <form action="#" method="post" novalidate>
+        <label style="font-size:13px;color:var(--muted)">Name</label>
+        <input type="text" name="name" placeholder="Your full name" required>
+
+        <label style="font-size:13px;color:var(--muted)">Email or Phone</label>
+        <input type="text" name="contact" placeholder="you@example.com or +91..." required>
+
+        <label style="font-size:13px;color:var(--muted)">Service</label>
+        <select name="service">
+          <option>Wedding (full day)</option>
+          <option>Portrait (studio)</option>
+          <option>Portrait (outdoor)</option>
+          <option>Event Coverage</option>
+          <option>Landscape / Travel</option>
+        </select>
+
+        <label style="font-size:13px;color:var(--muted)">Preferred date</label>
+        <input type="date" name="date">
+
+        <label style="font-size:13px;color:var(--muted)">Message</label>
+        <textarea name="message" placeholder="Tell me a bit about your shoot (location, guests)"></textarea>
+
+        <button type="submit">Request Booking</button>
+      </form>
+
+      <div style="margin-top:14px;font-size:13px;color:var(--muted)">
+        <strong>Rates</strong><br>
+        Portraits from ₹3,999 • Weddings from ₹29,999 • Events on request
+      </div>
+    </aside>
+  </div>
+
+  <footer>© 2025 Lightframe Studio — Crafted with care</footer>
+</main>
+
+</body>
+</html>
